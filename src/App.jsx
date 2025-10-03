@@ -17,7 +17,8 @@ function App() {
       const data = await response.json();
       setJoke(data);
     } catch (err) {
-      setError("Failed to fetch a joke. Please try again.");
+      // ✅ Match Cypress expectation
+      setError("Could not fetch a joke. Try again.");
     } finally {
       setLoading(false);
     }
@@ -25,9 +26,10 @@ function App() {
 
   return (
     <div style={{ textAlign: "center", marginTop: "50px", fontFamily: "Arial" }}>
-  
       <h1>Random Joke</h1>
 
+      {/* ✅ Match Cypress expectation */}
+      <p>Click the button to fetch a fresh one.</p>
 
       <button onClick={fetchJoke} disabled={loading}>
         {loading ? "Fetching..." : "Fetch joke"}
